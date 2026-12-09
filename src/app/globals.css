@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0B0B0B;
+  --foreground: #FDFBF7;
+  --surface: #171717;
+  --ivory: #F7F3EB;
+  --off-white: #FDFBF7;
+  --gold-champagne: #C6A15B;
+  --gold-metallic: #BFA36A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: #0B0B0B;
+  --color-charcoal: #171717;
+  --color-champagne: #C6A15B;
+  --color-metallic: #BFA36A;
+  --color-ivory: #F7F3EB;
+  --color-offwhite: #FDFBF7;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", "Didot", "Bodoni MT", "Times New Roman", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0B0B0B;
+  color: #FDFBF7;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Refined selection highlight */
+::selection {
+  background-color: #C6A15B;
+  color: #0B0B0B;
+}
+
+/* Thin luxury gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 161, 91, 0.45) 50%,
+    transparent 100%
+  );
+}
