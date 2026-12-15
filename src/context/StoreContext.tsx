@@ -15,11 +15,53 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface OrderReceiptItem {
+  productId: string;
+  slug: string;
+  name: string;
+  variant: string;
+  size: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+}
+
+export interface OrderReceipt {
+  orderNumber: string;
+  invoiceNumber: string;
+  createdAt: string;
+  currency: CurrencyCode;
+  paymentGateway: string;
+  paymentMethod: string;
+  paymentId: string;
+  paymentStatus: "PAID";
+  customer: {
+    fullName: string;
+    email: string;
+    phone: string;
+    street: string;
+    city: string;
+    stateProvince: string;
+    postalCode: string;
+    country: string;
+  };
+  shipping: {
+    courierName: string;
+    estimatedDelivery: string;
+  };
+  items: OrderReceiptItem[];
+  subtotal: number;
+  taxLabel: string;
+  taxAmount: number;
+  grandTotal: number;
+}
+
 interface StoreContextValue {
   currency: CurrencyCode;
   setCurrency: (code: CurrencyCode) => void;
   cart: CartItem[];
   wishlist: string[];
+  orders: OrderReceipt[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (productId: string, size: string, variant: string) => void;
   updateCartQuantity: (
@@ -31,6 +73,8 @@ interface StoreContextValue {
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
+  addOrder: (order: OrderReceipt) => void;
+  getOrderByNumber: (orderNumber: string) => OrderReceipt | undefined;
   cartCount: number;
   cartTotalUSD: number;
   cartTotalINR: number;
@@ -43,9 +87,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const [orders, setOrders] = useState<OrderReceipt[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
-  // Hydrate saved cart, wishlist, and region-aware currency on client mount
+  // Hydrate saved cart, wishlist, orders, and region-aware currency on client mount
   useEffect(() => {
     queueMicrotask(() => {
       try {
@@ -65,6 +110,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
         const savedWishlist = localStorage.getItem("aurelune_wishlist");
         if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+
+        const savedOrders = localStorage.getItem("aurelune_orders");
+        if (savedOrders) setOrders(JSON.parse(savedOrders));
       } catch {
         // Ignore storage errors in restricted environments
       } finally {
@@ -79,10 +127,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem("aurelune_currency", currency);
       localStorage.setItem("aurelune_cart", JSON.stringify(cart));
       localStorage.setItem("aurelune_wishlist", JSON.stringify(wishlist));
+      localStorage.setItem("aurelune_orders", JSON.stringify(orders));
     } catch {
       // Ignore storage errors
     }
-  }, [currency, cart, wishlist, hydrated]);
+  }, [currency, cart, wishlist, orders, hydrated]);
 
   const setCurrency = (code: CurrencyCode) => setCurrencyState(code);
 
@@ -142,6 +191,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const isWishlisted = (productId: string) => wishlist.includes(productId);
 
+  const addOrder = (order: OrderReceipt) => {
+    setOrders((prev) => [order, ...prev]);
+  };
+
+  const getOrderByNumber = (orderNumber: string) =>
+    orders.find((o) => o.orderNumber === orderNumber);
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotalUSD = cart.reduce((sum, item) => sum + item.priceUSD * item.quantity, 0);
   const cartTotalINR = cart.reduce((sum, item) => sum + item.priceINR * item.quantity, 0);
@@ -158,12 +214,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setCurrency,
         cart,
         wishlist,
+        orders,
         addToCart,
         removeFromCart,
         updateCartQuantity,
         clearCart,
         toggleWishlist,
         isWishlisted,
+        addOrder,
+        getOrderByNumber,
         cartCount,
         cartTotalUSD,
         cartTotalINR,
@@ -182,4 +241,3 @@ export function useStore() {
   }
   return ctx;
 }
-

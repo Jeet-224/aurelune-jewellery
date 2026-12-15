@@ -50,3 +50,24 @@ body {
     transparent 100%
   );
 }
+
+/* Clean PDF / Print styling for Jewellery Bills & Receipts */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0b0b0b !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: 1px solid #c6a15b !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
