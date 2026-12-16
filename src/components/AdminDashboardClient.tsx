@@ -95,14 +95,16 @@ export default function AdminDashboardClient({
 
     const created: Product = {
       id: `aur-${Date.now()}`,
+      code: `P${products.length + 1}`,
       slug,
       name: newName.trim(),
       subtitle: `${newMetal} · Handcrafted in Ontario`,
       category: newCategory,
       priceUSD: Number(newPriceUSD),
       priceINR: Number(newPriceINR),
-      image: "/images/collection-rings.jpg",
-      gallery: ["/images/collection-rings.jpg"],
+      image: "/products/p1/img-1.jpg",
+      gallery: ["/products/p1/img-1.jpg"],
+      videos: [],
       metal: newMetal,
       material: "Ethically Sourced Natural Diamonds",
       sizes: ["6", "7", "8"],
@@ -292,13 +294,11 @@ export default function AdminDashboardClient({
                 onChange={(e) => setNewCategory(e.target.value as Product["category"])}
                 className="bg-[#0B0B0B] border border-[#C6A15B]/25 px-4 py-2.5 text-sm text-[#FDFBF7]"
               >
-                <option value="Rings">Rings</option>
-                <option value="Necklaces">Necklaces</option>
-                <option value="Earrings">Earrings</option>
-                <option value="Bracelets">Bracelets</option>
                 <option value="Pendants">Pendants</option>
-                <option value="Wedding Collection">Wedding Collection</option>
-                <option value="Engagement Collection">Engagement Collection</option>
+                <option value="Necklaces">Necklaces</option>
+                <option value="Bracelets">Bracelets</option>
+                <option value="Rings">Rings</option>
+                <option value="Anklets">Anklets</option>
               </select>
               <input
                 required

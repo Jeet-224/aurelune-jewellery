@@ -4,7 +4,16 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Heart, ShieldCheck, Truck, RotateCcw, Minus, Plus, Check } from "lucide-react";
+import {
+  Heart,
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  Minus,
+  Plus,
+  Check,
+  Play,
+} from "lucide-react";
 import type { Product } from "@/data/catalogue";
 import { useStore } from "@/context/StoreContext";
 import ProductCard from "@/components/ProductCard";
@@ -21,7 +30,15 @@ export default function ProductDetailClient({
   const router = useRouter();
   const { addToCart, toggleWishlist, isWishlisted, formatProductPrice } = useStore();
 
-  const [activeImage, setActiveImage] = useState(product.gallery[0] || product.image);
+  type MediaItem = { type: "image" | "video"; src: string };
+  const mediaItems: MediaItem[] = [
+    ...product.gallery.map((src) => ({ type: "image" as const, src })),
+    ...product.videos.map((src) => ({ type: "video" as const, src })),
+  ];
+
+  const [activeMedia, setActiveMedia] = useState<MediaItem>(
+    mediaItems[0] || { type: "image", src: product.image }
+  );
   const [selectedSize, setSelectedSize] = useState(product.sizes[0] || "One Size");
   const [selectedVariant, setSelectedVariant] = useState(
     product.variants[0] || product.metal
@@ -65,7 +82,7 @@ export default function ProductDetailClient({
   return (
     <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
       {/* Breadcrumb */}
-      <nav className="text-xs uppercase tracking-[0.2em] text-[#F7F3EB]/55 mb-10 flex items-center gap-2">
+      <nav className="text-xs uppercase tracking-[0.2em] text-[#F7F3EB]/55 mb-10 flex items-center gap-2 flex-wrap">
         <Link href="/" className="hover:text-[#C6A15B]">Home</Link>
         <span>/</span>
         <Link href="/shop" className="hover:text-[#C6A15B]">Shop</Link>
@@ -74,41 +91,64 @@ export default function ProductDetailClient({
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* Left: Image Gallery */}
+        {/* Left: Photo & Video Gallery */}
         <div className="lg:col-span-7 space-y-4">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#171717] border border-[#C6A15B]/20">
-            <Image
-              src={activeImage}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover"
-            />
+            {activeMedia.type === "video" ? (
+              <video
+                key={activeMedia.src}
+                src={activeMedia.src}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Image
+                src={activeMedia.src}
+                alt={product.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover"
+              />
+            )}
           </div>
 
-          {product.gallery.length > 1 && (
-            <div className="grid grid-cols-4 gap-4">
-              {product.gallery.map((img, i) => (
-                <button
-                  key={`${img}-${i}`}
-                  type="button"
-                  onClick={() => setActiveImage(img)}
-                  className={`relative aspect-square overflow-hidden border transition-colors cursor-pointer ${
-                    activeImage === img
-                      ? "border-[#C6A15B]"
-                      : "border-[#C6A15B]/20 opacity-70 hover:opacity-100"
-                  }`}
-                >
-                  <Image
-                    src={img}
-                    alt={`${product.name} view ${i + 1}`}
-                    fill
-                    sizes="120px"
-                    className="object-cover"
-                  />
-                </button>
-              ))}
+          {mediaItems.length > 1 && (
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+              {mediaItems.map((media, i) => {
+                const isActive = activeMedia.src === media.src;
+                return (
+                  <button
+                    key={`${media.src}-${i}`}
+                    type="button"
+                    onClick={() => setActiveMedia(media)}
+                    className={`relative aspect-square overflow-hidden border transition-colors cursor-pointer bg-[#171717] ${
+                      isActive
+                        ? "border-[#C6A15B]"
+                        : "border-[#C6A15B]/20 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    {media.type === "video" ? (
+                      <div className="h-full w-full flex flex-col items-center justify-center gap-1 bg-[#171717] text-[#C6A15B]">
+                        <Play className="h-5 w-5 fill-[#C6A15B]" />
+                        <span className="text-[9px] uppercase tracking-[0.18em]">Film</span>
+                      </div>
+                    ) : (
+                      <Image
+                        src={media.src}
+                        alt={`${product.name} view ${i + 1}`}
+                        fill
+                        sizes="120px"
+                        className="object-cover"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -116,7 +156,7 @@ export default function ProductDetailClient({
         {/* Right: Product Info & Actions */}
         <div className="lg:col-span-5 flex flex-col">
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#C6A15B]">
-            {product.category}
+            {product.category} · {product.code}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-light text-[#FDFBF7] mt-2">
             {product.name}
@@ -294,4 +334,3 @@ export default function ProductDetailClient({
     </div>
   );
 }
-

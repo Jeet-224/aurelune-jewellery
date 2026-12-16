@@ -7,10 +7,10 @@ import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
   { label: "Shop All", href: "/shop" },
-  { label: "Rings", href: "/shop?category=Rings" },
+  { label: "Pendants", href: "/shop?category=Pendants" },
   { label: "Necklaces", href: "/shop?category=Necklaces" },
-  { label: "Earrings", href: "/shop?category=Earrings" },
   { label: "Bracelets", href: "/shop?category=Bracelets" },
+  { label: "Rings", href: "/shop?category=Rings" },
   { label: "About Maison", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

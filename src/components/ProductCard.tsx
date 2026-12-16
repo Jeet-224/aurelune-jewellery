@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { Heart, Play } from "lucide-react";
 import type { Product } from "@/data/catalogue";
 import { useStore } from "@/context/StoreContext";
 
@@ -37,11 +37,19 @@ export default function ProductCard({ product, variant = "dark" }: ProductCardPr
         </Link>
 
         {/* Subtle Tag */}
-        {(product.isNewArrival || product.isBestseller) && (
-          <span className="absolute top-3 left-3 bg-[#0B0B0B]/85 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] border border-[#C6A15B]/30">
-            {product.isNewArrival ? "New Arrival" : "Bestseller"}
-          </span>
-        )}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          {(product.isNewArrival || product.isBestseller) && (
+            <span className="bg-[#0B0B0B]/85 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] border border-[#C6A15B]/30">
+              {product.isNewArrival ? "New Arrival" : "Bestseller"}
+            </span>
+          )}
+          {product.videos && product.videos.length > 0 && (
+            <span className="inline-flex items-center gap-1 bg-[#0B0B0B]/85 backdrop-blur-sm px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[#FDFBF7] border border-[#C6A15B]/30">
+              <Play className="h-2.5 w-2.5 fill-[#C6A15B] text-[#C6A15B]" />
+              Video
+            </span>
+          )}
+        </div>
 
         {/* Wishlist Toggle */}
         <button

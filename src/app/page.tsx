@@ -274,10 +274,10 @@ export default function HomePage() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
-                "/images/hero-jewellery.jpg",
-                "/images/collection-rings.jpg",
-                "/images/collection-necklaces.jpg",
-                "/images/collection-bracelets.jpg",
+                "/products/p3/img-1.jpg",
+                "/products/p15/img-1.jpeg",
+                "/products/p1/img-1.jpg",
+                "/products/p31/img-1.jpg",
               ].map((src, idx) => (
                 <div
                   key={src}

@@ -36,9 +36,9 @@ export default function ShopClient() {
         if (!hay.includes(q)) return false;
       }
 
-      if (priceTier === "under2k" && p.priceUSD >= 2000) return false;
-      if (priceTier === "2kto3500" && (p.priceUSD < 2000 || p.priceUSD > 3500)) return false;
-      if (priceTier === "over3500" && p.priceUSD <= 3500) return false;
+      if (priceTier === "under2k" && p.priceUSD >= 100) return false;
+      if (priceTier === "2kto3500" && (p.priceUSD < 100 || p.priceUSD > 130)) return false;
+      if (priceTier === "over3500" && p.priceUSD <= 130) return false;
 
       return true;
     }).sort((a, b) => {
@@ -115,13 +115,13 @@ export default function ShopClient() {
           >
             <option value="all">All Price Tiers</option>
             <option value="under2k">
-              {currency === "INR" ? "Under ₹1,70,000" : "Under $2,000 USD"}
+              {currency === "INR" ? "Under ₹8,500" : "Under $100 USD"}
             </option>
             <option value="2kto3500">
-              {currency === "INR" ? "₹1,70,000 – ₹3,00,000" : "$2,000 – $3,500 USD"}
+              {currency === "INR" ? "₹8,500 – ₹11,000" : "$100 – $130 USD"}
             </option>
             <option value="over3500">
-              {currency === "INR" ? "Above ₹3,00,000" : "Above $3,500 USD"}
+              {currency === "INR" ? "Above ₹11,000" : "Above $130 USD"}
             </option>
           </select>
         </div>

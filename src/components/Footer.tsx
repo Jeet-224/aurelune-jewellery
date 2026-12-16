@@ -71,11 +71,11 @@ export default function Footer() {
             Collections
           </h4>
           <ul className="space-y-3 text-sm text-[#F7F3EB]/75">
-            <li><Link href="/shop?category=Rings" className="hover:text-[#C6A15B] transition-colors">Rings</Link></li>
+            <li><Link href="/shop?category=Pendants" className="hover:text-[#C6A15B] transition-colors">Pendants</Link></li>
             <li><Link href="/shop?category=Necklaces" className="hover:text-[#C6A15B] transition-colors">Necklaces</Link></li>
-            <li><Link href="/shop?category=Earrings" className="hover:text-[#C6A15B] transition-colors">Earrings</Link></li>
             <li><Link href="/shop?category=Bracelets" className="hover:text-[#C6A15B] transition-colors">Bracelets</Link></li>
-            <li><Link href="/shop?category=Engagement%20Collection" className="hover:text-[#C6A15B] transition-colors">Engagement &amp; Bridal</Link></li>
+            <li><Link href="/shop?category=Rings" className="hover:text-[#C6A15B] transition-colors">Rings</Link></li>
+            <li><Link href="/shop?category=Anklets" className="hover:text-[#C6A15B] transition-colors">Anklets</Link></li>
           </ul>
         </div>
 
